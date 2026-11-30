@@ -1,0 +1,55 @@
+{
+  "site": {
+    "name": "CuraFund for clinics",
+    "description": "Get paid at the front desk from a patient's prepaid health plan, the moment the patient approves the visit.",
+    "testnetBanner": "Testnet only. CuraFund is being built and tested: no real money moves."
+  },
+  "home": {
+    "title": "Paid for the visit before the patient leaves",
+    "lead": "Patients and their relatives abroad prepay a CuraFund health plan in USDC. When a patient visits, you request the plan's price for the service and the patient approves it on their phone. The money reaches your clinic's wallet straight away: no cash at the desk, no insurer to wait for.",
+    "howTitle": "How a visit is paid",
+    "steps": [
+      {
+        "title": "Scan the patient's code",
+        "body": "The patient shows the QR code in the CuraFund app. You see their plan and how many uses of each service they have left this year."
+      },
+      {
+        "title": "Choose the service",
+        "body": "Pick the service you provided and attach your receipt. The amount is the plan's fixed price, so there is nothing to type and nothing to dispute."
+      },
+      {
+        "title": "Patient approves, you are paid",
+        "body": "The patient checks the summary on their phone and approves. The plan pays your clinic's wallet at once, and the claim shows as paid."
+      }
+    ],
+    "exampleTitle": "Example price list: Family Basic plan",
+    "exampleCaption": "Prices are set per plan by CuraFund and are the same at every partner clinic. Each service has a yearly limit per patient.",
+    "exampleHeaders": { "service": "Service", "price": "Price", "limit": "Uses per year" },
+    "exampleServices": [
+      { "name": "General consultation", "price": "50000000", "limit": 6 },
+      { "name": "Malaria rapid test", "price": "15000000", "limit": 4 },
+      { "name": "Full blood count", "price": "25000000", "limit": 2 },
+      { "name": "Antenatal visit", "price": "40000000", "limit": 8 }
+    ],
+    "privacyTitle": "No medical records on the blockchain",
+    "privacyBody": "A claim holds only the plan, your clinic's address, the service code, the price and a fingerprint (hash) of your receipt. Names, diagnoses and the receipt itself stay in your clinic's own records.",
+    "connect": "Connect clinic wallet",
+    "connectSoon": "Wallet sign-in arrives with the next release, once the CuraFund contracts are live on testnet.",
+    "buildTitle": "Built in the open",
+    "buildBody": "CuraFund is open source under the Apache-2.0 licence. Read the contracts and follow progress on GitHub.",
+    "githubLink": "CuraFund on GitHub"
+  },
+  "errors": {
+    "wallet": {
+      "1": "This patient's plan no longer exists. Ask the patient to contact CuraFund.",
+      "3": "This patient has no CuraFund plan yet. They can enroll in the CuraFund app.",
+      "5": "This wallet is not a registered CuraFund clinic. Connect the clinic's registered wallet.",
+      "6": "The patient's plan does not cover this service. Choose a service from their plan.",
+      "7": "The patient has used this service as many times as their plan allows this year.",
+      "10": "The patient's plan balance is too low for this claim. A sponsor can top it up.",
+      "12": "CuraFund has paused new claims for now. Try again later.",
+      "13": "The amount is too large to process. Contact CuraFund."
+    },
+    "fallback": "Something went wrong with the claim (error {code}). Try again; if it keeps happening, contact CuraFund."
+  }
+}

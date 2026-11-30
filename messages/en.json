@@ -58,6 +58,12 @@
     "notClinic": "This wallet is not a registered CuraFund clinic. Connect the clinic's registered wallet.",
     "network": "Could not reach the Stellar network. Check your connection and try again."
   },
+  "services": {
+    "consult": "General consultation",
+    "malaria_test": "Malaria rapid test",
+    "blood_count": "Full blood count",
+    "antenatal": "Antenatal visit"
+  },
   "tx": {
     "preparing": "Checking the claim with the CuraFund contract…",
     "signing": "Approve the request in your wallet.",

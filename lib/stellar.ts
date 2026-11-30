@@ -17,6 +17,7 @@ import {
 } from "@/lib/claims";
 import { Client as RegistryClient } from "@/lib/contracts/registry";
 import { contractErrorCode, walletErrorMessage } from "@/lib/errors";
+import { toHex } from "@/lib/visit";
 import { WalletSignError, type ClinicSigner } from "@/lib/wallet";
 import messages from "@/messages/en.json";
 import { Client as WalletClient, type Claim as ContractClaim } from "@/lib/contracts/wallet";
@@ -134,8 +135,6 @@ export interface ClaimView {
   requestedAt: bigint;
   status: ClaimStatus;
 }
-
-const toHex = (bytes: Uint8Array): string => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
 export function toClaimView(claim: ContractClaim): ClaimView {
   return {

@@ -106,11 +106,11 @@ function Report() {
             <dl className="grid grid-cols-2 gap-4">
               <div className="rounded-md border border-line bg-card p-4">
                 <dt className="text-sm text-chart">{t.paidClaims}</dt>
-                <dd className="mt-1 font-mono text-[1.5rem] tabular-nums">{report.count}</dd>
+                <dd className="mt-1 whitespace-nowrap font-mono text-[1.25rem] tabular-nums md:text-[1.5rem]">{report.count}</dd>
               </div>
               <div className="rounded-md border border-line bg-card p-4">
                 <dt className="text-sm text-chart">{t.total}</dt>
-                <dd className="mt-1 font-mono text-[1.5rem] tabular-nums">{formatAmount(report.total, messages.asset)}</dd>
+                <dd className="mt-1 whitespace-nowrap font-mono text-[1.25rem] tabular-nums md:text-[1.5rem]">{formatAmount(report.total, messages.asset)}</dd>
               </div>
             </dl>
             {report.count === 0 ? (
@@ -134,8 +134,8 @@ function Report() {
                 <tbody>
                   {report.payments.map((payment) => (
                     <tr key={payment.claimId.toString()} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="py-3 pr-4 font-normal">
-                        <Link href={`/claims/${payment.claimId}`} className="font-mono text-scrub underline underline-offset-4">
+                      <th scope="row" className="py-1 pr-4 font-normal">
+                        <Link href={`/claims/${payment.claimId}`} className="inline-flex min-h-11 min-w-11 items-center font-mono text-scrub underline underline-offset-4">
                           {payment.claimId.toString()}
                         </Link>
                       </th>

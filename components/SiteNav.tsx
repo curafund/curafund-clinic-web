@@ -21,13 +21,13 @@ export function SiteNav() {
 
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex max-w-[72rem] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 md:px-8">
+      <div className="mx-auto flex max-w-[72rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 md:gap-x-6 md:px-8 md:py-3">
         <Link href="/" className="flex min-h-11 items-center font-semibold">
           {messages.site.name}
         </Link>
         {session.status === "connected" && (
           <>
-            <nav aria-label={t.label} className="flex flex-wrap gap-x-4">
+            <nav aria-label={t.label} className="order-last flex w-full flex-wrap gap-x-4 md:order-none md:w-auto">
               {links.map((link) => {
                 const current = pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (
@@ -42,9 +42,10 @@ export function SiteNav() {
                 );
               })}
             </nav>
-            <div className="ml-auto flex items-center gap-3 text-sm">
+            <div className="ml-auto flex items-center gap-2 text-sm md:gap-3">
               <span className="text-chart">
-                {t.signedInAs} <span className="font-mono text-ink">{shortAddress(session.signer.address)}</span>
+                <span className="hidden sm:inline">{t.signedInAs} </span>
+                <span className="font-mono text-ink">{shortAddress(session.signer.address)}</span>
               </span>
               <button type="button" onClick={disconnect} className="min-h-11 rounded-md border border-line px-3">
                 {t.disconnect}

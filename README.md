@@ -17,9 +17,14 @@ flowchart LR
 
 ## Status
 
-Milestone **M0 (bootstrap) done**: Next.js project, design direction and tokens ([`docs/DESIGN.md`](docs/DESIGN.md)), screen specification ([`docs/SCREENS.md`](docs/SCREENS.md)), exact money formatting, testnet-only network configuration, plain-language contract errors, the home page, and CI.
+Milestone **M2 (clinic web) done** against the testnet contracts:
 
-Next is **M2**: wallet sign-in and the claim flow against the testnet contracts, once `curafund-contracts` M1 is deployed. See [`HANDOFF.md`](HANDOFF.md).
+- **Sign in** with the clinic's [Freighter](https://www.freighter.app/) wallet; the app checks the address is a registered CuraFund clinic.
+- **`/visit/new`**: scan the patient's QR code (or type their code), see their plan with this year's uses left, choose the service, pick the receipt (hashed in the browser, never uploaded) and request the plan price. The four transaction states and any contract error are shown in plain words.
+- **`/claims`** and **`/claims/[id]`**: the clinic's claims of the last 7 days with live status; a waiting claim turns to Paid by itself once the patient approves, with a link to the payment on stellar.expert.
+- **`/settlement`**: the payments received on one UTC day, with the total.
+
+Earlier milestones: M0 set up the project, design ([`docs/DESIGN.md`](docs/DESIGN.md)), screen specification ([`docs/SCREENS.md`](docs/SCREENS.md)) and CI. Next: the patient app's M3, which approves claims on a phone. See [`HANDOFF.md`](HANDOFF.md).
 
 Testnet only. No real money moves.
 
@@ -35,7 +40,18 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The checks CI runs:
+Open http://localhost:3000. `.env.example` already holds the testnet contract ids from `curafund-contracts/deployments/testnet.json`.
+
+### Trying the claim flow on testnet
+
+1. Install the Freighter extension, switch it to **Testnet** and import the secret key of a registered clinic. On a machine that ran `curafund-contracts/scripts/visit-testnet.sh`, that is the `curafund-clinic` identity (`stellar keys show curafund-clinic`); the plan admin registers new clinics with `registry.add_clinic`.
+2. Enroll and fund a patient with the contracts repo's scripts, or reuse a patient from `visit-testnet.sh`.
+3. Connect the clinic wallet, enter the patient's address on `/visit/new`, choose a service and a receipt file, and send the request.
+4. Approve it as the patient. Until the patient app's M3 that is `stellar contract invoke --source <patient> --id <wallet> -- approve_claim --patient <address> --claim_id <id>`. The claim page turns to Paid within 10 seconds.
+
+### Checks
+
+The checks CI runs:
 
 ```bash
 npm run lint
@@ -43,6 +59,8 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+`scripts/generate-bindings.sh REGISTRY_ID WALLET_ID` regenerates the typed contract clients in `lib/contracts/` after a contract upgrade (needs the Stellar CLI).
 
 `npm run build` downloads the two fonts from Google Fonts at build time (they are then served by the app itself), so it needs network access.
 

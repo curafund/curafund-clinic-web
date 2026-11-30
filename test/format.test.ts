@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAmount, formatUtcTime, shortAddress } from "@/lib/format";
+import { formatAmount, formatEventTime, formatUtcTime, shortAddress } from "@/lib/format";
 
 describe("formatAmount", () => {
   it("shows plan prices with two decimals and the asset code", () => {
@@ -47,5 +47,16 @@ describe("formatUtcTime", () => {
 
   it("refuses negative timestamps", () => {
     expect(() => formatUtcTime(-1n)).toThrow(RangeError);
+  });
+});
+
+describe("formatEventTime", () => {
+  it("shows an RPC event time in UTC to the minute", () => {
+    expect(formatEventTime("2026-11-30T13:24:15Z")).toBe("2026-11-30 13:24 UTC");
+    expect(formatEventTime("2026-11-30T23:59:59+00:00")).toBe("2026-11-30 23:59 UTC");
+  });
+
+  it("refuses text that is not a time", () => {
+    expect(() => formatEventTime("yesterday")).toThrow(RangeError);
   });
 });

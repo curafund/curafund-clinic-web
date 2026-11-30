@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { connection } from "next/server";
+import { ClinicSessionProvider } from "@/components/ClinicSession";
+import { SiteNav } from "@/components/SiteNav";
 import messages from "@/messages/en.json";
 import "./globals.css";
 
@@ -19,14 +22,19 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Render per request so Next.js can put the CSP nonce from proxy.ts on its scripts.
+  await connection();
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen antialiased">
         <p role="status" className="border-b border-line bg-card px-4 py-2 text-center text-sm text-iodine">
           {messages.site.testnetBanner}
         </p>
-        {children}
+        <ClinicSessionProvider>
+          <SiteNav />
+          {children}
+        </ClinicSessionProvider>
       </body>
     </html>
   );

@@ -33,11 +33,135 @@
     ],
     "privacyTitle": "No medical records on the blockchain",
     "privacyBody": "A claim holds only the plan, your clinic's address, the service code, the price and a fingerprint (hash) of your receipt. Names, diagnoses and the receipt itself stay in your clinic's own records.",
-    "connect": "Connect clinic wallet",
-    "connectSoon": "Wallet sign-in arrives with the next release, once the CuraFund contracts are live on testnet.",
     "buildTitle": "Built in the open",
     "buildBody": "CuraFund is open source under the Apache-2.0 licence. Read the contracts and follow progress on GitHub.",
     "githubLink": "CuraFund on GitHub"
+  },
+  "nav": {
+    "label": "Clinic pages",
+    "visit": "New visit",
+    "claims": "Claims",
+    "settlement": "Settlement",
+    "signedInAs": "Clinic",
+    "disconnect": "Disconnect"
+  },
+  "session": {
+    "connect": "Connect clinic wallet",
+    "connecting": "Connecting…",
+    "startVisit": "Start a visit",
+    "connectFirst": "Connect the clinic's registered wallet to continue.",
+    "unconfigured": "This copy of the app is not connected to the CuraFund contracts yet.",
+    "noWallet": "No Freighter wallet found in this browser. Install it, add the clinic's account, then try again.",
+    "getFreighter": "Get Freighter",
+    "declined": "The wallet did not share an account. Open Freighter, allow this site and try again.",
+    "wrongNetwork": "Your wallet is on another network. Switch Freighter to Testnet and try again.",
+    "notClinic": "This wallet is not a registered CuraFund clinic. Connect the clinic's registered wallet.",
+    "network": "Could not reach the Stellar network. Check your connection and try again."
+  },
+  "asset": "USDC",
+  "visit": {
+    "title": "New visit",
+    "stepOf": "Step {step} of {total}",
+    "paused": "CuraFund has paused new claims for now. You can prepare the visit, but it cannot be sent until claims resume.",
+    "scan": {
+      "start": "Scan the patient's QR code",
+      "videoLabel": "Camera view for the patient's QR code",
+      "pointCamera": "Point the camera at the QR code in the patient's CuraFund app.",
+      "wrongCode": "This QR code is not a CuraFund patient code. Ask the patient to open their CuraFund app.",
+      "denied": "The camera is blocked for this site. Allow it in the browser settings, or type the code below.",
+      "noCamera": "No camera found on this device. Type the code below instead.",
+      "failed": "The camera could not start. Type the code below instead.",
+      "close": "Close camera"
+    },
+    "patient": {
+      "label": "Or type the patient's code",
+      "hint": "The code under the QR code in the patient's CuraFund app. It starts with G and has 56 characters.",
+      "invalid": "This is not a CuraFund patient code. Check it with the patient, or scan it again.",
+      "continue": "Continue"
+    },
+    "service": {
+      "patient": "Patient",
+      "changePatient": "Change patient",
+      "loading": "Reading the patient's plan…",
+      "legend": "Service provided, plan",
+      "left": "{remaining} of {max} left this year",
+      "noneLeft": "None left this year",
+      "continue": "Continue"
+    },
+    "receipt": {
+      "label": "Receipt for this visit",
+      "hint": "Choose the receipt file from your clinic's records. It stays on this computer: only its fingerprint (hash) is sent.",
+      "hashing": "Reading the receipt…",
+      "patient": "Patient",
+      "plan": "Plan",
+      "service": "Service",
+      "price": "Plan price",
+      "receipt": "Receipt fingerprint",
+      "noReceipt": "No receipt chosen yet",
+      "submit": "Request {amount} from the patient",
+      "back": "Back",
+      "claimNumber": "Claim",
+      "followClaim": "Follow this claim",
+      "newVisit": "Start another visit"
+    }
+  },
+  "claims": {
+    "title": "Claims",
+    "lead": "Claims your clinic requested in the last 7 days, newest first. Claims waiting for the patient refresh by themselves.",
+    "loading": "Reading your claims…",
+    "empty": "No claims in the last 7 days. Requested claims appear here straight away.",
+    "claimNumber": "Claim",
+    "status": {
+      "Pending": "Waiting for patient",
+      "Paid": "Paid",
+      "Rejected": "Declined",
+      "unknown": "Checking…"
+    }
+  },
+  "claim": {
+    "title": "Claim",
+    "loading": "Reading the claim…",
+    "missing": "Your clinic has no claim with this number.",
+    "waiting": "Waiting for the patient to approve in the CuraFund app. This page updates by itself.",
+    "paid": "Paid to your clinic's wallet from the patient's plan.",
+    "declined": "The patient declined this claim. Nothing was paid.",
+    "service": "Service",
+    "plan": "Plan",
+    "patient": "Patient",
+    "requested": "Requested",
+    "receipt": "Receipt fingerprint",
+    "payment": "Payment",
+    "viewPayment": "View the payment on stellar.expert",
+    "paymentOlder": "Paid more than 7 days ago; the payment link is no longer available here."
+  },
+  "settlement": {
+    "title": "Daily settlement",
+    "lead": "Everything paid to your clinic's wallet on one day. Days run from midnight to midnight UTC.",
+    "day": "Day (UTC)",
+    "daysWithPayments": "Days with payments",
+    "loading": "Reading your payments…",
+    "paidClaims": "Paid claims",
+    "total": "Total received",
+    "none": "No payments on this day.",
+    "caption": "Payments received on {day}, in the order they arrived",
+    "claim": "Claim",
+    "time": "Time (UTC)",
+    "amount": "Amount",
+    "history": "Reports cover the last 7 days. Older days need the CuraFund history service, which is not available yet."
+  },
+  "services": {
+    "consult": "General consultation",
+    "malaria_test": "Malaria rapid test",
+    "blood_count": "Full blood count",
+    "antenatal": "Antenatal visit"
+  },
+  "tx": {
+    "preparing": "Checking the claim with the CuraFund contract…",
+    "signing": "Approve the request in your wallet.",
+    "submitted": "Sent. Waiting for the network to confirm…",
+    "confirmed": "Claim requested. The patient can now approve it in the CuraFund app.",
+    "declined": "The wallet did not sign, so nothing was sent. Try again when you are ready.",
+    "failed": "The network did not accept the request. Check your connection and try again."
   },
   "errors": {
     "wallet": {

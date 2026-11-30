@@ -27,6 +27,16 @@ This app adds: no patient name, phone number or diagnosis is typed into, stored 
 
 One claim covers one service, because the contract prices one service per claim. A visit with two services is two claims, each approved separately by the patient.
 
+## How M2 fills in the routes
+
+- **Wallet sign-in:** the clinic signs with the Freighter browser extension (`@stellar/freighter-api`). Signing goes through one `signTransaction` function in `lib/wallet.ts`, so other wallets can be added without touching the screens. The connected address is kept in memory only; reloading the page asks Freighter again, which answers without a prompt once the site is allowed.
+- **Patient QR code:** the code holds the patient's Stellar address (`G…`, 56 characters) as plain text and nothing else. `curafund-patient-app` M3 shows exactly this. A pasted address is checked the same way, including its checksum.
+- **Service names:** the plan stores service codes (`consult`). Screens show a name from `messages/en.json` (`services`) when the code is known, and the code itself otherwise.
+- **Remaining uses:** `max_per_year - usage(patient, service, year)`, where `year` is the current UTC year. A service with no uses left cannot be chosen.
+- **Receipt hash:** the SHA-256 of the receipt file's bytes, computed with Web Crypto. The file is read in the browser and never uploaded.
+- **Claims list and settlement:** both come from the wallet's events through the RPC `getEvents` call, which keeps only recent history (about 7 days on the public testnet RPC). Older claims still open by id at `/claims/[id]`; older settlement days need the indexer in `docs/DECISIONS.md`. Pending claims are re-read every 10 seconds while the page is visible.
+- **Transaction states:** preparing (simulation), waiting for the wallet signature, submitted, confirmed. A failed simulation shows the contract error from the table below before anything is signed.
+
 ## Shared behaviour
 
 - **Money** is a `bigint` in the asset's smallest unit (7 decimals) from the contract to the screen, formatted by `lib/format.ts`, never through floating point. Every amount shows its asset code: "12.50 USDC".

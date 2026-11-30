@@ -105,6 +105,19 @@
       "newVisit": "Start another visit"
     }
   },
+  "claims": {
+    "title": "Claims",
+    "lead": "Claims your clinic requested in the last 7 days, newest first. Claims waiting for the patient refresh by themselves.",
+    "loading": "Reading your claims…",
+    "empty": "No claims in the last 7 days. Requested claims appear here straight away.",
+    "claimNumber": "Claim",
+    "status": {
+      "Pending": "Waiting for patient",
+      "Paid": "Paid",
+      "Rejected": "Declined",
+      "unknown": "Checking…"
+    }
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",

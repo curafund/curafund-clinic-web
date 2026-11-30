@@ -33,11 +33,30 @@
     ],
     "privacyTitle": "No medical records on the blockchain",
     "privacyBody": "A claim holds only the plan, your clinic's address, the service code, the price and a fingerprint (hash) of your receipt. Names, diagnoses and the receipt itself stay in your clinic's own records.",
-    "connect": "Connect clinic wallet",
-    "connectSoon": "Wallet sign-in arrives with the next release, once the CuraFund contracts are live on testnet.",
     "buildTitle": "Built in the open",
     "buildBody": "CuraFund is open source under the Apache-2.0 licence. Read the contracts and follow progress on GitHub.",
     "githubLink": "CuraFund on GitHub"
+  },
+  "nav": {
+    "label": "Clinic pages",
+    "visit": "New visit",
+    "claims": "Claims",
+    "settlement": "Settlement",
+    "signedInAs": "Clinic",
+    "disconnect": "Disconnect"
+  },
+  "session": {
+    "connect": "Connect clinic wallet",
+    "connecting": "Connecting…",
+    "startVisit": "Start a visit",
+    "connectFirst": "Connect the clinic's registered wallet to continue.",
+    "unconfigured": "This copy of the app is not connected to the CuraFund contracts yet.",
+    "noWallet": "No Freighter wallet found in this browser. Install it, add the clinic's account, then try again.",
+    "getFreighter": "Get Freighter",
+    "declined": "The wallet did not share an account. Open Freighter, allow this site and try again.",
+    "wrongNetwork": "Your wallet is on another network. Switch Freighter to Testnet and try again.",
+    "notClinic": "This wallet is not a registered CuraFund clinic. Connect the clinic's registered wallet.",
+    "network": "Could not reach the Stellar network. Check your connection and try again."
   },
   "tx": {
     "preparing": "Checking the claim with the CuraFund contract…",

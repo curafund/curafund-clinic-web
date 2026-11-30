@@ -1,3 +1,4 @@
+import { HomeConnect } from "@/components/HomeConnect";
 import { PriceList } from "@/components/PriceList";
 import messages from "@/messages/en.json";
 
@@ -12,17 +13,7 @@ export default function Home() {
         </h1>
         <p className="mt-4 text-[1.125rem] text-chart">{t.lead}</p>
         <div className="mt-8">
-          <button
-            type="button"
-            disabled
-            aria-describedby="connect-note"
-            className="min-h-11 rounded-md bg-scrub px-6 font-semibold text-on-scrub disabled:opacity-60"
-          >
-            {t.connect}
-          </button>
-          <p id="connect-note" className="mt-3 text-sm text-chart">
-            {t.connectSoon}
-          </p>
+          <HomeConnect />
         </div>
       </section>
 

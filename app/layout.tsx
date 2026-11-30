@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { ClinicSessionProvider } from "@/components/ClinicSession";
+import { SiteNav } from "@/components/SiteNav";
 import messages from "@/messages/en.json";
 import "./globals.css";
 
@@ -26,7 +28,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <p role="status" className="border-b border-line bg-card px-4 py-2 text-center text-sm text-iodine">
           {messages.site.testnetBanner}
         </p>
-        {children}
+        <ClinicSessionProvider>
+          <SiteNav />
+          {children}
+        </ClinicSessionProvider>
       </body>
     </html>
   );

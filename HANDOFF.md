@@ -2,20 +2,19 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-11-30 (M0 bootstrap)
+Last updated: 2026-11-30 (M2 clinic web)
 
 ## Status
 
-Current milestone: M0 bootstrap done on branch `m0-bootstrap`; M2 (this repo's next milestone) waits for `curafund-contracts` M1 to be deployed on testnet.
-Local checks pass: lint, typecheck, 22 tests, production build. `npm audit --omit=dev` finds 0 vulnerabilities.
-Lighthouse (mobile, local production build, Edge): performance 96, accessibility 100, best practices 100, SEO 100; LCP 1.8 s, CLS 0, TBT 220 ms, 135 KB of JavaScript.
+Current milestone: M2 clinic web done on branch `m2-claim-flow`; M0 merged into `main`.
+Local checks pass: lint, typecheck, 62 tests, production build. `npm audit --omit=dev` finds 0 vulnerabilities.
+Verified end to end on testnet in headless Edge (production build, a stand-in for Freighter's message protocol signing with the `curafund-clinic` key): connect, plan with uses left, receipt hash, `request_claim` through all four states, patient approval by CLI, the claim page turning Paid by itself, claims list, settlement. Claims 4 to 7 came from these runs. No CSP violations, no console errors, no horizontal overflow at 400 or 1280 px in light or dark mode.
+Lighthouse mobile on this machine under about 50% CPU load from other work: accessibility, best practices and SEO 100; performance 75 to 85, LCP 1.6 to 2.9 s, CLS 0, 145 to 150 KB of JavaScript. `main` (M0) measured 82 to 85 under the same load (96 when the machine was idle), so the 90 budget is unconfirmed, not known to be broken.
 
 ## Done in the last session
 
-- `docs/SCREENS.md` (routes and milestones, shared behaviour, contract error table) and `docs/DESIGN.md` (palette contrast calculated, all pairs AA).
-- `lib/format.ts`, `lib/stellar.ts`, `lib/errors.ts`, `PriceList`, home page, tokens, fonts, icon, testnet banner, security headers.
-- Screenshots at 400 px and 1280 px in light and dark mode through the DevTools protocol: no horizontal overflow in any of the four.
-- CI, LICENSE, CODE_OF_CONDUCT, README, ARCHITECTURE, DECISIONS, CHANGELOG.
+- Freighter sign-in, `/visit/new` with QR scanning, `/claims`, `/claims/[id]`, `/settlement`, generated contract clients, a nonce-based CSP, the SDK loaded only after sign-in.
+- README (testnet walkthrough), CHANGELOG, ARCHITECTURE (data flow), five decisions.
 
 ## In progress
 
@@ -23,20 +22,23 @@ Lighthouse (mobile, local production build, Edge): performance 96, accessibility
 
 ## Next step
 
-When the contracts' M1 is deployed: add Stellar Wallets Kit and the generated contract bindings to `lib/stellar.ts`, then build `/visit/new` from `docs/SCREENS.md` with its tests, one screen per batch.
+Open and merge the M2 pull request, then build `curafund-patient-app` M3: QR code of the patient's address (exactly what `readPatientCode` accepts), claim approval, balance and sponsor link.
 
 ## Open questions
 
-- Hosting (Vercel, Netlify or Cloudflare Pages), which decides how the CDN and Brotli items of the performance checklist are met.
-- Settlement reports older than the RPC's event history need an indexer (see `docs/DECISIONS.md`).
+- Hosting: pages now render per request, so it must run the Next.js server (Vercel, Netlify or a Node host), not a static export.
+- Re-measure Lighthouse on an idle machine, or add Lighthouse CI, before claiming the performance budget.
+- Settlement reports older than about 7 days need an indexer.
 
 ## Things that will bite you
 
 - `next/font/google` downloads fonts at build time, so `npm run build` needs network access.
-- Headless Edge with `--window-size` below about 500 px lays out wider than asked; take narrow screenshots with `Emulation.setDeviceMetricsOverride` instead. An iframe does not work: the app sends `frame-ancestors 'none'`.
-- A full Content-Security-Policy with script nonces is still to do; it belongs with the wallet integration in M2.
+- `next start` launched from a background shell survives stopping that shell on Windows; free port 3100 with `Get-NetTCPConnection -LocalPort 3100` before starting another, or it serves a stale build.
+- The RPC refuses a `getEvents` start ledger outside its window, and nodes disagree on the window; keep the 1,000-ledger margin in `lib/stellar.ts`.
+- A cursor page from `getEvents` is not bounded by `endLedger`; the scan stops at the window's end itself.
+- Headless Edge with `--window-size` below about 500 px lays out wider than asked; use `Emulation.setDeviceMetricsOverride`.
 
 ## Do not change without asking
 
 - The palette values and their contrast claim in `docs/DESIGN.md` without re-running the contrast check.
-- The repo and organization names (checked as free on 2026-11-28).
+- The repo and organization names.

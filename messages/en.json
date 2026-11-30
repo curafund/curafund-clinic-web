@@ -58,6 +58,43 @@
     "notClinic": "This wallet is not a registered CuraFund clinic. Connect the clinic's registered wallet.",
     "network": "Could not reach the Stellar network. Check your connection and try again."
   },
+  "asset": "USDC",
+  "visit": {
+    "title": "New visit",
+    "stepOf": "Step {step} of {total}",
+    "paused": "CuraFund has paused new claims for now. You can prepare the visit, but it cannot be sent until claims resume.",
+    "patient": {
+      "label": "Patient's CuraFund code",
+      "hint": "Paste or type the code under the QR code in the patient's CuraFund app. It starts with G and has 56 characters.",
+      "invalid": "This is not a CuraFund patient code. Check it with the patient, or scan it again.",
+      "continue": "Continue"
+    },
+    "service": {
+      "patient": "Patient",
+      "changePatient": "Change patient",
+      "loading": "Reading the patient's plan…",
+      "legend": "Service provided, plan",
+      "left": "{remaining} of {max} left this year",
+      "noneLeft": "None left this year",
+      "continue": "Continue"
+    },
+    "receipt": {
+      "label": "Receipt for this visit",
+      "hint": "Choose the receipt file from your clinic's records. It stays on this computer: only its fingerprint (hash) is sent.",
+      "hashing": "Reading the receipt…",
+      "patient": "Patient",
+      "plan": "Plan",
+      "service": "Service",
+      "price": "Plan price",
+      "receipt": "Receipt fingerprint",
+      "noReceipt": "No receipt chosen yet",
+      "submit": "Request {amount} from the patient",
+      "back": "Back",
+      "claimNumber": "Claim",
+      "followClaim": "Follow this claim",
+      "newVisit": "Start another visit"
+    }
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",

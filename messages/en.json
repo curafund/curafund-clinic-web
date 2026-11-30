@@ -134,6 +134,21 @@
     "viewPayment": "View the payment on stellar.expert",
     "paymentOlder": "Paid more than 7 days ago; the payment link is no longer available here."
   },
+  "settlement": {
+    "title": "Daily settlement",
+    "lead": "Everything paid to your clinic's wallet on one day. Days run from midnight to midnight UTC.",
+    "day": "Day (UTC)",
+    "daysWithPayments": "Days with payments",
+    "loading": "Reading your payments…",
+    "paidClaims": "Paid claims",
+    "total": "Total received",
+    "none": "No payments on this day.",
+    "caption": "Payments received on {day}, in the order they arrived",
+    "claim": "Claim",
+    "time": "Time (UTC)",
+    "amount": "Amount",
+    "history": "Reports cover the last 7 days. Older days need the CuraFund history service, which is not available yet."
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",

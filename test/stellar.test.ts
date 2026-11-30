@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { TESTNET_PASSPHRASE, readNetworkConfig } from "@/lib/stellar";
+import { Buffer } from "buffer";
+import { TESTNET_PASSPHRASE, readNetworkConfig, toClaimView } from "@/lib/stellar";
 
 const REGISTRY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const WALLET = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
@@ -62,5 +63,36 @@ describe("readNetworkConfig", () => {
     expect(() =>
       readNetworkConfig({ NEXT_PUBLIC_REGISTRY_CONTRACT_ID: REGISTRY, NEXT_PUBLIC_WALLET_CONTRACT_ID: "C123" }),
     ).toThrow(/WALLET_CONTRACT_ID is not a contract id/);
+  });
+});
+
+describe("toClaimView", () => {
+  it("turns a contract claim into plain values with a hex receipt hash", () => {
+    const hash = Buffer.alloc(32, 0xab);
+    expect(
+      toClaimView({
+        id: 7n,
+        patient: "GPATIENT",
+        clinic: "GCLINIC",
+        plan_id: "basic",
+        service: "consult",
+        amount: 50_000_000n,
+        receipt_hash: hash,
+        year: 2026,
+        requested_at: 1_772_442_000n,
+        status: { tag: "Paid", values: undefined },
+      }),
+    ).toEqual({
+      id: 7n,
+      patient: "GPATIENT",
+      clinic: "GCLINIC",
+      planId: "basic",
+      service: "consult",
+      amount: 50_000_000n,
+      receiptHash: "ab".repeat(32),
+      year: 2026,
+      requestedAt: 1_772_442_000n,
+      status: "Paid",
+    });
   });
 });

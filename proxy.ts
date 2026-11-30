@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { contentSecurityPolicy } from "@/lib/csp";
-import { appConfig } from "@/lib/stellar";
+import { appConfig } from "@/lib/config";
 
 /**
  * Gives every page request a fresh nonce and its Content-Security-Policy.

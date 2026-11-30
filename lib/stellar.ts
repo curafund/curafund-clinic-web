@@ -2,8 +2,9 @@
  * The only module that knows about the Stellar network. Components never
  * build transactions or read network settings themselves.
  *
- * Network configuration, the generated contract clients in lib/contracts/,
- * contract reads, events and the claim transaction (docs/SCREENS.md).
+ * The generated contract clients in lib/contracts/, contract reads, events
+ * and the claim transaction (docs/SCREENS.md). It loads the Stellar SDK, so
+ * screens import it only after a clinic signs in.
  */
 import { rpc } from "@stellar/stellar-sdk";
 import { Buffer } from "buffer";
@@ -20,80 +21,10 @@ import { contractErrorCode, walletErrorMessage } from "@/lib/errors";
 import { toHex } from "@/lib/visit";
 import { WalletSignError, type ClinicSigner } from "@/lib/wallet";
 import messages from "@/messages/en.json";
+import type { NetworkConfig } from "@/lib/config";
+
+export { TESTNET_PASSPHRASE, appConfig, readNetworkConfig, type NetworkConfig } from "@/lib/config";
 import { Client as WalletClient, type Claim as ContractClaim } from "@/lib/contracts/wallet";
-
-export interface NetworkConfig {
-  network: "testnet";
-  rpcUrl: string;
-  passphrase: string;
-  /** `null` until the contracts are deployed and their ids configured. */
-  contracts: { registry: string; wallet: string } | null;
-}
-
-export const TESTNET_PASSPHRASE = "Test SDF Network ; September 2015";
-
-type PublicEnv = Record<string, string | undefined>;
-
-const CONTRACT_ID = /^C[A-Z2-7]{55}$/;
-
-function readContractIds(env: PublicEnv): NetworkConfig["contracts"] {
-  const registry = env.NEXT_PUBLIC_REGISTRY_CONTRACT_ID?.trim() ?? "";
-  const wallet = env.NEXT_PUBLIC_WALLET_CONTRACT_ID?.trim() ?? "";
-  if (!registry && !wallet) return null;
-  if (!registry || !wallet) {
-    throw new Error("Set both NEXT_PUBLIC_REGISTRY_CONTRACT_ID and NEXT_PUBLIC_WALLET_CONTRACT_ID, or neither");
-  }
-  for (const [name, id] of [
-    ["NEXT_PUBLIC_REGISTRY_CONTRACT_ID", registry],
-    ["NEXT_PUBLIC_WALLET_CONTRACT_ID", wallet],
-  ] as const) {
-    if (!CONTRACT_ID.test(id)) throw new Error(`${name} is not a contract id (C followed by 55 characters)`);
-  }
-  return { registry, wallet };
-}
-
-/**
- * Reads the public network settings. The app is testnet-only until the
- * mainnet milestone, so any other network is refused rather than ignored.
- */
-export function readNetworkConfig(env: PublicEnv): NetworkConfig {
-  const network = env.NEXT_PUBLIC_STELLAR_NETWORK ?? "testnet";
-  if (network !== "testnet") {
-    throw new Error(`NEXT_PUBLIC_STELLAR_NETWORK must be "testnet" until the mainnet milestone, got "${network}"`);
-  }
-
-  const rpcUrl = env.NEXT_PUBLIC_STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
-  let parsed: URL;
-  try {
-    parsed = new URL(rpcUrl);
-  } catch {
-    throw new Error(`NEXT_PUBLIC_STELLAR_RPC_URL is not a URL: "${rpcUrl}"`);
-  }
-  if (parsed.protocol !== "https:") {
-    throw new Error("NEXT_PUBLIC_STELLAR_RPC_URL must use https");
-  }
-
-  const passphrase = env.NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE ?? TESTNET_PASSPHRASE;
-  if (passphrase !== TESTNET_PASSPHRASE) {
-    throw new Error("NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE does not match the testnet passphrase");
-  }
-
-  return { network, rpcUrl, passphrase, contracts: readContractIds(env) };
-}
-
-/**
- * The public settings built into this bundle. Each variable is read by its
- * full name so that Next.js can inline it at build time.
- */
-export function appConfig(): NetworkConfig {
-  return readNetworkConfig({
-    NEXT_PUBLIC_STELLAR_NETWORK: process.env.NEXT_PUBLIC_STELLAR_NETWORK,
-    NEXT_PUBLIC_STELLAR_RPC_URL: process.env.NEXT_PUBLIC_STELLAR_RPC_URL,
-    NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE: process.env.NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE,
-    NEXT_PUBLIC_REGISTRY_CONTRACT_ID: process.env.NEXT_PUBLIC_REGISTRY_CONTRACT_ID,
-    NEXT_PUBLIC_WALLET_CONTRACT_ID: process.env.NEXT_PUBLIC_WALLET_CONTRACT_ID,
-  });
-}
 
 export interface Contracts {
   config: NetworkConfig;

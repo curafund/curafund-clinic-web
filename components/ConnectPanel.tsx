@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useClinicSession, type Session } from "@/components/ClinicSession";
 import messages from "@/messages/en.json";
 
@@ -57,9 +58,13 @@ function failureText(session: Extract<Session, { status: "failed" }>): string {
   }
 }
 
-/** Renders `children` for a connected clinic, and the connect panel otherwise. */
+/**
+ * Renders `children` for a connected clinic, and the connect panel otherwise.
+ * A clinic that already allowed this site is reconnected without a popup.
+ */
 export function RequireClinic({ title, children }: { title: string; children: React.ReactNode }) {
-  const { session } = useClinicSession();
+  const { session, reconnect } = useClinicSession();
+  useEffect(reconnect, [reconnect]);
   if (session.status === "connected") return <>{children}</>;
   return (
     <section aria-labelledby="connect-first" className="max-w-xl">

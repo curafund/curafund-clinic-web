@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { Buffer } from "buffer";
-import { TESTNET_PASSPHRASE, readNetworkConfig, toClaimView } from "@/lib/stellar";
+import { ClaimFailure, TESTNET_PASSPHRASE, readNetworkConfig, toClaimFailure, toClaimView } from "@/lib/stellar";
+import { WalletSignError } from "@/lib/wallet";
+import messages from "@/messages/en.json";
 
 const REGISTRY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const WALLET = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
@@ -94,5 +96,23 @@ describe("toClaimView", () => {
       requestedAt: 1_772_442_000n,
       status: "Paid",
     });
+  });
+});
+
+describe("toClaimFailure", () => {
+  it("translates a contract error from a failed simulation", () => {
+    const failure = toClaimFailure(new Error("HostError: Error(Contract, #7)\n\nEvent log (newest first): ..."));
+    expect(failure.code).toBe(7);
+    expect(failure.message).toBe(messages.errors.wallet["7"]);
+  });
+
+  it("explains a declined signature and a network failure without a code", () => {
+    expect(toClaimFailure(new WalletSignError("User declined"))).toMatchObject({ code: null, message: messages.tx.declined });
+    expect(toClaimFailure(new TypeError("fetch failed"))).toMatchObject({ code: null, message: messages.tx.failed });
+  });
+
+  it("keeps an existing failure as it is", () => {
+    const failure = new ClaimFailure("already translated", 5);
+    expect(toClaimFailure(failure)).toBe(failure);
   });
 });

@@ -6,6 +6,7 @@
  * contract reads, events and the claim transaction (docs/SCREENS.md).
  */
 import { rpc } from "@stellar/stellar-sdk";
+import { Buffer } from "buffer";
 import {
   claimPaidFilter,
   clinicClaimFilters,
@@ -15,6 +16,9 @@ import {
   type ClaimPaidEvent,
 } from "@/lib/claims";
 import { Client as RegistryClient } from "@/lib/contracts/registry";
+import { contractErrorCode, walletErrorMessage } from "@/lib/errors";
+import { WalletSignError, type ClinicSigner } from "@/lib/wallet";
+import messages from "@/messages/en.json";
 import { Client as WalletClient, type Claim as ContractClaim } from "@/lib/contracts/wallet";
 
 export interface NetworkConfig {
@@ -233,4 +237,76 @@ export function clinicClaimEvents(contracts: Contracts, clinic: string): Promise
 export async function claimPayment(contracts: Contracts, id: bigint): Promise<ClaimPaidEvent | null> {
   const events = await scanClaimEvents(contracts.config, claimPaidFilter(contracts.wallet.options.contractId, id));
   return events.find((event): event is ClaimPaidEvent => event.kind === "paid") ?? null;
+}
+
+/** The states a claim transaction moves through, in order. */
+export type TxState = "preparing" | "signing" | "submitted" | "confirmed";
+
+/** A failed claim, with the sentence clinic staff see. */
+export class ClaimFailure extends Error {
+  constructor(
+    message: string,
+    /** The wallet contract error code, when the contract refused the claim. */
+    readonly code: number | null,
+  ) {
+    super(message);
+    this.name = "ClaimFailure";
+  }
+}
+
+/** Translates anything a claim transaction throws into a `ClaimFailure`. */
+export function toClaimFailure(error: unknown): ClaimFailure {
+  if (error instanceof ClaimFailure) return error;
+  if (error instanceof WalletSignError) return new ClaimFailure(messages.tx.declined, null);
+  const text = error instanceof Error ? error.message : String(error);
+  const code = contractErrorCode(text);
+  return code === null ? new ClaimFailure(messages.tx.failed, null) : new ClaimFailure(walletErrorMessage(code), code);
+}
+
+export interface ClaimRequest {
+  patient: string;
+  service: string;
+  /** SHA-256 of the receipt, 32 bytes. */
+  receiptHash: Uint8Array;
+}
+
+/**
+ * Requests a claim as the connected clinic and returns its id once the
+ * transaction is confirmed. The simulation runs first, so a refused claim
+ * fails with the contract's error before the clinic is asked to sign.
+ */
+export async function requestClaim(
+  config: NetworkConfig,
+  signer: ClinicSigner,
+  request: ClaimRequest,
+  onState: (state: TxState) => void,
+): Promise<bigint> {
+  if (!config.contracts) throw new Error("The CuraFund contract ids are not configured");
+  if (request.receiptHash.length !== 32) throw new RangeError("The receipt hash must be 32 bytes");
+  try {
+    onState("preparing");
+    const wallet = new WalletClient({
+      rpcUrl: config.rpcUrl,
+      networkPassphrase: config.passphrase,
+      contractId: config.contracts.wallet,
+      publicKey: signer.address,
+      signTransaction: signer.signTransaction,
+    });
+    const tx = await wallet.request_claim({
+      clinic: signer.address,
+      patient: request.patient,
+      service: request.service,
+      receipt_hash: Buffer.from(request.receiptHash),
+    });
+    if (tx.simulation && rpc.Api.isSimulationError(tx.simulation)) throw new Error(tx.simulation.error);
+
+    onState("signing");
+    await tx.sign();
+    onState("submitted");
+    const sent = await tx.send();
+    onState("confirmed");
+    return BigInt(sent.result);
+  } catch (error) {
+    throw toClaimFailure(error);
+  }
 }

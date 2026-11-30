@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Tokens from docs/DESIGN.md. Components use these, never literal colours. */
+:root {
+  --gauze: #f3f6f5;
+  --card: #ffffff;
+  --line: #d5dedb;
+  --ink: #14211f;
+  --chart: #4a5a57;
+  --scrub: #0d6b5b;
+  --on-scrub: #ffffff;
+  --iodine: #9a4a12;
+  --pulse: #b3261e;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gauze: #0e1614;
+    --card: #16211f;
+    --line: #2a3936;
+    --ink: #e4edea;
+    --chart: #a1b2ae;
+    --scrub: #5cc4af;
+    --on-scrub: #0e1614;
+    --iodine: #e9a06a;
+    --pulse: #f28b82;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-gauze: var(--gauze);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-chart: var(--chart);
+  --color-scrub: var(--scrub);
+  --color-on-scrub: var(--on-scrub);
+  --color-iodine: var(--iodine);
+  --color-pulse: var(--pulse);
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+body {
+  background: var(--gauze);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--scrub);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

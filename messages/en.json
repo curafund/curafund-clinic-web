@@ -118,6 +118,22 @@
       "unknown": "Checking…"
     }
   },
+  "claim": {
+    "title": "Claim",
+    "loading": "Reading the claim…",
+    "missing": "Your clinic has no claim with this number.",
+    "waiting": "Waiting for the patient to approve in the CuraFund app. This page updates by itself.",
+    "paid": "Paid to your clinic's wallet from the patient's plan.",
+    "declined": "The patient declined this claim. Nothing was paid.",
+    "service": "Service",
+    "plan": "Plan",
+    "patient": "Patient",
+    "requested": "Requested",
+    "receipt": "Receipt fingerprint",
+    "payment": "Payment",
+    "viewPayment": "View the payment on stellar.expert",
+    "paymentOlder": "Paid more than 7 days ago; the payment link is no longer available here."
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",

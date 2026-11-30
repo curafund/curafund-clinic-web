@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { appConfig, connectContracts, isClinic, type Contracts } from "@/lib/stellar";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { appConfig } from "@/lib/config";
+import type { Contracts } from "@/lib/stellar";
 import { connectFreighter, loadFreighter, type ClinicSigner, type ConnectFailure } from "@/lib/wallet";
 
 export type SessionFailure = ConnectFailure | "not-clinic" | "network";
@@ -11,42 +12,44 @@ export type Session =
   | { status: "disconnected" }
   | { status: "connecting" }
   | { status: "failed"; reason: SessionFailure }
-  /** `prompted` is false after a silent reconnect on page load. */
+  /** `prompted` is false after a silent reconnect. */
   | { status: "connected"; signer: ClinicSigner; contracts: Contracts; prompted: boolean };
 
 interface SessionContext {
   session: Session;
   /** Asks the wallet for access (a popup the first time) and checks the registry. */
   connect: () => Promise<void>;
+  /** Reconnects without a popup if the clinic already allowed this site; once per page load. */
+  reconnect: () => void;
   disconnect: () => void;
 }
 
 const Context = createContext<SessionContext | null>(null);
 
-function contractsOrNull(): Contracts | null {
-  const config = appConfig();
-  return config.contracts ? connectContracts(config) : null;
-}
-
 /**
- * The connected clinic for every page. The address lives in memory only;
- * on load the session reconnects without a popup if the site is allowed.
+ * The connected clinic for every page. The address lives in memory only.
+ * The Stellar SDK (the largest part of the app) loads only when a clinic
+ * connects, so pages that do not need it, like the home page, stay light.
  */
 export function ClinicSessionProvider({ children }: { children: React.ReactNode }) {
-  const contracts = useMemo(() => contractsOrNull(), []);
-  const [session, setSession] = useState<Session>(contracts ? { status: "disconnected" } : { status: "unconfigured" });
+  const configured = useMemo(() => appConfig().contracts !== null, []);
+  const [session, setSession] = useState<Session>(configured ? { status: "disconnected" } : { status: "unconfigured" });
+  const triedSilently = useRef(false);
 
   const open = useCallback(
     async (prompt: boolean) => {
-      if (!contracts) return;
+      if (!configured) return;
       setSession({ status: "connecting" });
       try {
-        const result = await connectFreighter(await loadFreighter(), contracts.config.passphrase, prompt);
+        const config = appConfig();
+        const result = await connectFreighter(await loadFreighter(), config.passphrase, prompt);
         if (!result.ok) {
           setSession(prompt ? { status: "failed", reason: result.reason } : { status: "disconnected" });
           return;
         }
-        if (!(await isClinic(contracts, result.signer.address))) {
+        const stellar = await import("@/lib/stellar");
+        const contracts = stellar.connectContracts(config);
+        if (!(await stellar.isClinic(contracts, result.signer.address))) {
           setSession({ status: "failed", reason: "not-clinic" });
           return;
         }
@@ -55,22 +58,21 @@ export function ClinicSessionProvider({ children }: { children: React.ReactNode 
         setSession(prompt ? { status: "failed", reason: "network" } : { status: "disconnected" });
       }
     },
-    [contracts],
+    [configured],
   );
-
-  useEffect(() => {
-    // Reconnecting talks to the wallet extension, an external system.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void open(false);
-  }, [open]);
 
   const value = useMemo<SessionContext>(
     () => ({
       session,
       connect: () => open(true),
-      disconnect: () => setSession(contracts ? { status: "disconnected" } : { status: "unconfigured" }),
+      reconnect: () => {
+        if (triedSilently.current || session.status !== "disconnected") return;
+        triedSilently.current = true;
+        void open(false);
+      },
+      disconnect: () => setSession(configured ? { status: "disconnected" } : { status: "unconfigured" }),
     }),
-    [session, open, contracts],
+    [session, open, configured],
   );
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

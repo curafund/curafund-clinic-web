@@ -45,3 +45,13 @@ export function formatUtcTime(seconds: bigint): string {
   const iso = new Date(Number(seconds) * 1000).toISOString();
   return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 }
+
+/**
+ * An RPC event time (ISO 8601, e.g. `"2026-11-30T13:24:15Z"`) in the same
+ * form as `formatUtcTime`.
+ */
+export function formatEventTime(iso: string): string {
+  const millis = Date.parse(iso);
+  if (Number.isNaN(millis)) throw new RangeError(`invalid time "${iso}"`);
+  return formatUtcTime(BigInt(Math.floor(millis / 1000)));
+}

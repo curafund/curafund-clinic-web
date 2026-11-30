@@ -39,6 +39,14 @@
     "buildBody": "CuraFund is open source under the Apache-2.0 licence. Read the contracts and follow progress on GitHub.",
     "githubLink": "CuraFund on GitHub"
   },
+  "tx": {
+    "preparing": "Checking the claim with the CuraFund contract…",
+    "signing": "Approve the request in your wallet.",
+    "submitted": "Sent. Waiting for the network to confirm…",
+    "confirmed": "Claim requested. The patient can now approve it in the CuraFund app.",
+    "declined": "The wallet did not sign, so nothing was sent. Try again when you are ready.",
+    "failed": "The network did not accept the request. Check your connection and try again."
+  },
   "errors": {
     "wallet": {
       "1": "This patient's plan no longer exists. Ask the patient to contact CuraFund.",

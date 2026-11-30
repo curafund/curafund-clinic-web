@@ -63,9 +63,19 @@
     "title": "New visit",
     "stepOf": "Step {step} of {total}",
     "paused": "CuraFund has paused new claims for now. You can prepare the visit, but it cannot be sent until claims resume.",
+    "scan": {
+      "start": "Scan the patient's QR code",
+      "videoLabel": "Camera view for the patient's QR code",
+      "pointCamera": "Point the camera at the QR code in the patient's CuraFund app.",
+      "wrongCode": "This QR code is not a CuraFund patient code. Ask the patient to open their CuraFund app.",
+      "denied": "The camera is blocked for this site. Allow it in the browser settings, or type the code below.",
+      "noCamera": "No camera found on this device. Type the code below instead.",
+      "failed": "The camera could not start. Type the code below instead.",
+      "close": "Close camera"
+    },
     "patient": {
-      "label": "Patient's CuraFund code",
-      "hint": "Paste or type the code under the QR code in the patient's CuraFund app. It starts with G and has 56 characters.",
+      "label": "Or type the patient's code",
+      "hint": "The code under the QR code in the patient's CuraFund app. It starts with G and has 56 characters.",
       "invalid": "This is not a CuraFund patient code. Check it with the patient, or scan it again.",
       "continue": "Continue"
     },

@@ -5,6 +5,15 @@
  * Network configuration, the generated contract clients in lib/contracts/,
  * contract reads, events and the claim transaction (docs/SCREENS.md).
  */
+import { rpc } from "@stellar/stellar-sdk";
+import {
+  claimPaidFilter,
+  clinicClaimFilters,
+  ledgerWindows,
+  parseClaimEvent,
+  type ClaimEvent,
+  type ClaimPaidEvent,
+} from "@/lib/claims";
 import { Client as RegistryClient } from "@/lib/contracts/registry";
 import { Client as WalletClient, type Claim as ContractClaim } from "@/lib/contracts/wallet";
 
@@ -171,4 +180,57 @@ export async function getClaim(contracts: Contracts, id: bigint): Promise<ClaimV
 
 export async function isWalletPaused(contracts: Contracts): Promise<boolean> {
   return (await contracts.wallet.is_paused()).result;
+}
+
+const EVENTS_PER_PAGE = 100;
+const PARALLEL_REQUESTS = 4;
+/**
+ * The oldest retained ledger moves forward while we read, and RPC nodes
+ * behind a load balancer disagree on it, so the scan starts this many
+ * ledgers (about 1.5 hours) after the oldest one reported.
+ */
+const RETENTION_MARGIN_LEDGERS = 1_000;
+
+/**
+ * Every claim event matching `filters` that the RPC still holds (about 7
+ * days on the public testnet RPC), in ledger order. The RPC scans at most
+ * 10,000 ledgers per request, so the history is read in windows.
+ */
+async function scanClaimEvents(config: NetworkConfig, filters: rpc.Api.EventFilter[]): Promise<ClaimEvent[]> {
+  const server = new rpc.Server(config.rpcUrl);
+  const health = await server.getHealth();
+  const windows = ledgerWindows(health.oldestLedger + RETENTION_MARGIN_LEDGERS, health.latestLedger + 1);
+
+  const readWindow = async ([startLedger, endLedger]: [number, number]): Promise<ClaimEvent[]> => {
+    const found: ClaimEvent[] = [];
+    let page = await server.getEvents({ startLedger, endLedger, filters, limit: EVENTS_PER_PAGE });
+    for (;;) {
+      for (const event of page.events) {
+        // A cursor page is not bounded by endLedger; the next window has the rest.
+        if (event.ledger >= endLedger) return found;
+        const parsed = parseClaimEvent(event);
+        if (parsed) found.push(parsed);
+      }
+      if (page.events.length < EVENTS_PER_PAGE) return found;
+      page = await server.getEvents({ cursor: page.cursor, filters, limit: EVENTS_PER_PAGE });
+    }
+  };
+
+  const events: ClaimEvent[] = [];
+  for (let index = 0; index < windows.length; index += PARALLEL_REQUESTS) {
+    const batch = await Promise.all(windows.slice(index, index + PARALLEL_REQUESTS).map(readWindow));
+    events.push(...batch.flat());
+  }
+  return events;
+}
+
+/** The claims `clinic` requested and was paid for, from recent events. */
+export function clinicClaimEvents(contracts: Contracts, clinic: string): Promise<ClaimEvent[]> {
+  return scanClaimEvents(contracts.config, clinicClaimFilters(contracts.wallet.options.contractId, clinic));
+}
+
+/** The payment of claim `id`, or `null` if it is not in recent events. */
+export async function claimPayment(contracts: Contracts, id: bigint): Promise<ClaimPaidEvent | null> {
+  const events = await scanClaimEvents(contracts.config, claimPaidFilter(contracts.wallet.options.contractId, id));
+  return events.find((event): event is ClaimPaidEvent => event.kind === "paid") ?? null;
 }

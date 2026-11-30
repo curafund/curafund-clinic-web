@@ -6,6 +6,22 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- M2 clinic web, against the testnet contracts:
+  - Freighter sign-in with a registered-clinic check, and a silent reconnect on clinic pages.
+  - `/visit/new`: QR scanning with the camera (jsQR) or a typed code, the patient's plan with uses left this year, a receipt hashed in the browser, and `request_claim` with its four transaction states and plain-language errors; a banner and a disabled button while the wallet is paused.
+  - `/claims` and `/claims/[id]`: recent claims from wallet events with live status, the receipt hash, and a stellar.expert link to the payment.
+  - `/settlement`: one UTC day's payments and total.
+  - Typed contract clients generated from testnet (`scripts/generate-bindings.sh`).
+  - A nonce-based Content-Security-Policy on every page (`proxy.ts`).
+  - 62 tests (from 22).
+
+### Changed
+
+- The Stellar SDK loads only once a clinic signs in, keeping first-load JavaScript at about 150 KB per page.
+- Pages render per request, so each one gets a fresh CSP nonce.
+
+### Added in M0
+
 - M0 bootstrap: Next.js 16 project with TypeScript, Tailwind CSS 4, ESLint and Vitest, pinned exactly.
 - `docs/SCREENS.md` (routes, shared behaviour, contract error messages) and `docs/DESIGN.md` (clinic ledger direction, palette checked for WCAG AA contrast, type, spacing, copy).
 - `lib/format.ts` (exact `bigint` amounts, short addresses, UTC times), `lib/stellar.ts` (testnet-only network and contract id configuration), `lib/errors.ts` (wallet error codes in plain language), with 22 tests.

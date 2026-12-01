@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-01: A 30-second limit on event-scan requests
+
+- Status: accepted
+- Context: the SDK's HTTP client has no timeout by default; the patient app found a dropped request could leave a screen loading forever.
+- Decision: the RPC server used for event scans (`/claims`, `/claims/[id]`, `/settlement`) gives up after 30 seconds, and the page shows that the network could not be reached.
+- Consequences: contract reads and the claim transaction go through the generated clients' own server without this limit; passing a configured server to them is a candidate issue.
+
 ## 2026-11-30: Freighter directly instead of Stellar Wallets Kit
 
 - Status: accepted

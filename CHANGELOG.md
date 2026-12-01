@@ -6,6 +6,8 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- Issue #12: a read-only spending report for sponsors, from the owner's decision on threat T5.
+
 - M4 Wave-ready:
   - `SECURITY.md` points to the shared threat model in `curafund-contracts`.
   - 7 issues (#4 to #10) written from the threat model, the project plan's starter issues and recorded gaps, each with files, acceptance criteria and a complexity label (25 across the three repos).

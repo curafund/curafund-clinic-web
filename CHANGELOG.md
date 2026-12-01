@@ -6,6 +6,11 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- M4 Wave-ready:
+  - `SECURITY.md` points to the shared threat model in `curafund-contracts`.
+  - 7 issues (#4 to #10) written from the threat model, the project plan's starter issues and recorded gaps, each with files, acceptance criteria and a complexity label (25 across the three repos).
+  - The issue standard and task form follow Drips' guide for maintainers: Trivial, Medium and High complexity, and what a pull request must include.
+
 - M2 clinic web, against the testnet contracts:
   - Freighter sign-in with a registered-clinic check, and a silent reconnect on clinic pages.
   - `/visit/new`: QR scanning with the camera (jsQR) or a typed code, the patient's plan with uses left this year, a receipt hashed in the browser, and `request_claim` with its four transaction states and plain-language errors; a banner and a disabled button while the wallet is paused.

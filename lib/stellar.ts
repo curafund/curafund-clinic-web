@@ -116,6 +116,12 @@ export async function isWalletPaused(contracts: Contracts): Promise<boolean> {
   return (await contracts.wallet.is_paused()).result;
 }
 
+/**
+ * How long one RPC request may take. Without a limit a request dropped by a
+ * bad connection would wait forever and the page would never leave its
+ * loading state.
+ */
+const RPC_TIMEOUT_MS = 30_000;
 const EVENTS_PER_PAGE = 100;
 const PARALLEL_REQUESTS = 4;
 /**
@@ -131,7 +137,7 @@ const RETENTION_MARGIN_LEDGERS = 1_000;
  * 10,000 ledgers per request, so the history is read in windows.
  */
 async function scanClaimEvents(config: NetworkConfig, filters: rpc.Api.EventFilter[]): Promise<ClaimEvent[]> {
-  const server = new rpc.Server(config.rpcUrl);
+  const server = new rpc.Server(config.rpcUrl, { timeout: RPC_TIMEOUT_MS });
   const health = await server.getHealth();
   const windows = ledgerWindows(health.oldestLedger + RETENTION_MARGIN_LEDGERS, health.latestLedger + 1);
 

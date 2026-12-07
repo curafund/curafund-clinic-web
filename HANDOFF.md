@@ -2,7 +2,7 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-07 (launch: B1, B2, B4 and B6 done)
+Last updated: 2026-12-07
 
 ## Status
 
@@ -14,6 +14,7 @@ App unchanged since M2 and the timeout fix: 62 tests; the claim flow verified on
 
 ## Done in the last session
 
+- 2026-12-07 design audit with the Impeccable, Unslop, Taste, Hallmark and Vercel Web Interface Guidelines skills (installed in `~/.claude/skills`). Kept the existing look. Fixed: skip link on every page, palette-themed selection, checkboxes and caret, paragraph wrapping, home lead paragraph under 80 characters a line. **Not yet on the live site:** redeploy with `npx vercel deploy --prod --scope olyracreations` (needs the owner's go-ahead). The CSP inline-style errors seen under `next dev` come from dev tooling; the live site has none.
 - Issue standard and task form updated from Drips' "Creating Meaningful Issues" guide (Trivial, Medium and High complexity; what a pull request must include).
 - `SECURITY.md` links to the shared threat model.
 - The issues above, created on GitHub with `complexity: trivial | medium | high` labels.

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: `${messages.visit.title} · ${message
 
 export default function NewVisitPage() {
   return (
-    <main className="mx-auto max-w-[72rem] px-4 py-10 md:px-8 md:py-12">
+    <main id="main" className="mx-auto max-w-[72rem] px-4 py-10 md:px-8 md:py-12">
       <NewVisit />
     </main>
   );

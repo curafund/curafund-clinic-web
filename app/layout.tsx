@@ -28,6 +28,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen antialiased">
+        <a
+          href="#main"
+          className="sr-only rounded-sm bg-scrub px-4 py-2 font-semibold text-on-scrub focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10"
+        >
+          {messages.site.skip}
+        </a>
         <p role="status" className="border-b border-line bg-card px-4 py-2 text-center text-sm text-iodine">
           {messages.site.testnetBanner}
         </p>

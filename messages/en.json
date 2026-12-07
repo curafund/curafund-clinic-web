@@ -2,7 +2,8 @@
   "site": {
     "name": "CuraFund for clinics",
     "description": "Get paid at the front desk from a patient's prepaid health plan, the moment the patient approves the visit.",
-    "testnetBanner": "Testnet only. CuraFund is being built and tested: no real money moves."
+    "testnetBanner": "Testnet only. CuraFund is being built and tested: no real money moves.",
+    "skip": "Skip to content"
   },
   "home": {
     "title": "Paid for the visit before the patient leaves",

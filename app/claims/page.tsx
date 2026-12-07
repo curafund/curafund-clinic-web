@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: `${messages.claims.title} · ${messag
 
 export default function ClaimsPage() {
   return (
-    <main className="mx-auto max-w-[72rem] px-4 py-10 md:px-8 md:py-12">
+    <main id="main" className="mx-auto max-w-[72rem] px-4 py-10 md:px-8 md:py-12">
       <ClaimsList />
     </main>
   );

@@ -6,12 +6,12 @@ const t = messages.home;
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-[72rem] px-4 py-12 md:px-8 md:py-16">
+    <main id="main" className="mx-auto max-w-[72rem] px-4 py-12 md:px-8 md:py-16">
       <section aria-labelledby="title" className="max-w-3xl">
         <h1 id="title" className="text-[2rem] md:text-[2.5rem]">
           {t.title}
         </h1>
-        <p className="mt-4 text-[1.125rem] text-chart">{t.lead}</p>
+        <p className="mt-4 max-w-[62ch] text-[1.125rem] text-chart">{t.lead}</p>
         <div className="mt-8">
           <HomeConnect />
         </div>

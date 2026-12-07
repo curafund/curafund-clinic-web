@@ -2,6 +2,8 @@
 
 Part of **CuraFund**. Web app for partner clinics (Next.js, TypeScript).
 
+**Live (testnet):** https://curafund-clinic-web.vercel.app
+
 Patients (or relatives abroad) prepay a health plan in USDC that covers a set number of visits and services at partner clinics. At the clinic, the patient approves a visit and the clinic is paid from the plan straight away, without the patient carrying cash and without the clinic waiting weeks for reimbursement.
 
 This app is the clinic's side: sign in with the clinic's Stellar wallet, scan the patient's QR code, choose the service, and see the claim paid once the patient approves it. Then check the day's settlement.

@@ -4,6 +4,10 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+### Security
+
+- axios is held at 1.23.0 or newer (override), which clears two high-severity advisories in the SDK's HTTP client.
+
 ### Added
 
 - Issue #12: a read-only spending report for sponsors, from the owner's decision on threat T5.

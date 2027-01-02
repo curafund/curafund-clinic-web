@@ -19,6 +19,8 @@ flowchart LR
 
 ## Status
 
+Latest release: [v0.1.0](https://github.com/curafund/curafund-clinic-web/releases/tag/v0.1.0).
+
 Milestone **M2 (clinic web) done** against the testnet contracts:
 
 - **Sign in** with the clinic's [Freighter](https://www.freighter.app/) wallet; the app checks the address is a registered CuraFund clinic.

@@ -4,13 +4,15 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-02
+
 ### Security
 
 - axios is held at 1.23.0 or newer (override), which clears two high-severity advisories in the SDK's HTTP client.
 
 ### Added
 
-- Issue #12: a read-only spending report for sponsors, from the owner's decision on threat T5.
+- Opened issue #12 for a read-only spending report for sponsors, from the owner's decision on threat T5 (not built yet).
 
 - M4 Wave-ready:
   - `SECURITY.md` points to the shared threat model in `curafund-contracts`.
